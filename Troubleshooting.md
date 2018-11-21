@@ -7,7 +7,7 @@ pip install cmd failed with error:
 * Cause   
 File path was incorrect.
 
-* Resolution
+* Resolution   
 Pass absolute [file URI scheme](https://en.wikipedia.org/wiki/File_URI_scheme) to the sdk lib folder. for e.g:   
 For Mac:   
 `pip install --upgrade --force-reinstall -r requirements.txt --extra-index-url file:///Users/strefethen/github/vsphere-automation-sdk-python/lib`   
