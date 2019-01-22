@@ -65,3 +65,24 @@ Used double quote for cmd parameters and didn't escape special chars in bash CLI
 
 * Resolution   
 Use single quote for cmd parameter values. Or escape special chars such as "$" when using double quote. 
+
+## Unable to install the sdk using pip cmd with file URL scheme
+
+* Symptoms
+Executing pip install cmd throws exception:
+```
+Exception:
+Traceback (most recent call last):
+  File "/home/vmc-pytest/venv_test/lib/python3.5/site-packages/pip/_internal/cli/base_command.py", line 143, in main
+...
+    if is_ipv4_address(parsed.hostname):
+  File "/home/vmc-pytest/venv_test/lib/python3.5/site-packages/pip/_vendor/requests/utils.py", line 640, in is_ipv4_address
+    socket.inet_aton(string_ip)
+TypeError: inet_aton() argument 1 must be str, not None
+```
+
+* Cause   
+Bug in the requests library when no_proxy environment variable is configured: https://github.com/requests/requests/pull/4723/files
+
+* Resolution   
+Temporarily unset both no_proxy and NO_PROXY settings. 
