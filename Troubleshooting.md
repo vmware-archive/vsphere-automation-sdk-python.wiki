@@ -51,6 +51,9 @@ If you making API calls in python cli, you can disable cert verification on the 
 `session = requests.session()`   
 `session.verify = False `
 
+### Note
+If the issue persists after setting the `session.verify` to `False`, please check the `REQUESTS_CA_BUNDLE` environment variable on your host. If any value is set, it will override the `session.verify` setting. This is a known issue in the `requests` library that the SDK uses. We do not want to provide a workaround in the SDK as it might affect the host's environment and cause any unintended side effects. You can track it's progress here - https://github.com/psf/requests/issues/3829 
+
 ## Unable to authenticate to API endpoint with correct credentials
 
 * Symptoms   
